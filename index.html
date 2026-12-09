@@ -372,7 +372,8 @@ const DEFAULT_CONFIG = {
   user: "Nexo186",
   title: "GitHub Atlas",
   historyLimit: 250,
-  allowLiveLookup: true
+  allowLiveLookup: true,
+  excludeRepos: []
 };
 let CONFIG = Object.assign({}, DEFAULT_CONFIG);
 /* GitHub linguist colours (tuned for dark backgrounds) */
@@ -472,6 +473,8 @@ const state = {
   langs: {},
   snapshots: [],
   source: "none",
+  checked: null,
+  cooldownUntil: 0,
   updated: null,
   notice: null,
   loading: false
@@ -542,16 +545,16 @@ async function loadRepoData(){
   return true;
 }
 
-async function reloadRepoData(){
+async function reloadRepoData(opts = {}){
   const ok = await loadRepoData();
   if(!ok){
-    toast("No data/ files found");
+    if(!opts.silent) toast("No data/ files found");
     return false;
   }
   setStatus("repo", state.updated ? `data ${timeAgo(state.updated)}` : "repo data");
   renderAll();
   hideBanner();
-  toast("Reloaded data/*.json");
+  if(!opts.silent) toast("Reloaded data/*.json");
   return true;
 }
 
@@ -659,9 +662,9 @@ function renderHero(){
       <p class="bio">${esc(p.bio || "No bio yet.")}</p>
       <div class="meta">
         <span class="pill">◷ joined ${esc(joined)}</span>
-        <span class="pill">◈ ${fmtNum(p.public_repos ?? state.repos.length)} public repos</span>
+        <span class="pill" title="Public repositories on GitHub. Private repos are invisible to a public dashboard; repos in excludeRepos are left out of the data.">◈ ${fmtNum(p.public_repos ?? state.repos.length)} public repos</span>
         <span class="pill">◉ ${fmtNum(p.followers ?? 0)} followers</span>
-        <span class="pill" id="heroUpdated" title="The numbers below last changed at this time. The workflow re-checks every 6 hours and only commits when something moved.">changed ${state.updated ? timeAgo(state.updated) : "—"}</span>
+        <span class="pill" id="heroUpdated" title="When the numbers below last changed. The workflow re-checks hourly; this page also asks GitHub directly every five minutes.">changed ${state.updated ? timeAgo(state.updated) : "—"}</span>
       </div>
     </div>
     <div class="hero-side">
@@ -678,11 +681,17 @@ function renderKpis(){
   const { list } = languageStats();
   const starsDelta = repos.reduce((a,r)=>a+deltaFor(r.name, r.stars), 0);
   const toddlers = repos.filter(r => dayDiff(r.pushedAt) <= 30).length;
+  const pub = (state.profile && typeof state.profile.public_repos === "number") ? state.profile.public_repos : repos.length;
+  const excludedNames = isConfiguredUser(state.user) ? (CONFIG.excludeRepos || []) : [];
+  const hidden = Math.max(0, Math.min(excludedNames.length, pub - repos.length));
+  const hiddenNote = hidden
+    ? `<span class="flat" title="Kept out of every number: ${esc(excludedNames.join(", "))} (it hosts this page)">${hidden} excluded · </span>`
+    : "";
 
   const cards = [
     { lab:"total stars", val: stars, sub: starsDelta ? `<span class="up">▲ ${starsDelta} since tracking began</span>` : `<span class="flat">tracking starts now</span>` },
     { lab:"forks", val: forks, sub: `<span class="flat">${fmtNum(owned.length)} repos you own</span>` },
-    { lab:"repos", val: repos.length, sub: `<span class="flat">${toddlers} touched in 30 days</span>` },
+    { lab:"repos", val: repos.length, sub: hiddenNote + `<span class="flat">${toddlers} touched in 30 days</span>` },
     { lab:"languages", val: list.length, sub: `<span class="flat">${fmtBytes(languageStats().total)} of code analysed</span>` }
   ];
   $("#kpis").innerHTML = cards.map(c => `
@@ -862,102 +871,174 @@ async function api(url){
   const headers = { "Accept":"application/vnd.github+json" };
   const token = getToken();
   if(token) headers["Authorization"] = "Bearer " + token;
-  const res = await fetch(url, { headers });
+  const res = await fetch(url, { headers, cache: "no-store" });
   if(res.status === 403 || res.status === 429){
     const remaining = res.headers.get("x-ratelimit-remaining");
-    if(remaining === "0") throw new Error("rate-limit");
+    if(remaining === "0"){
+      const err = new Error("rate-limit");
+      err.reset = Number(res.headers.get("x-ratelimit-reset") || 0) * 1000;
+      throw err;
+    }
   }
   if(res.status === 404) throw new Error("not-found");
   if(!res.ok) throw new Error("http-" + res.status);
   return res.json();
 }
 
-function langsCacheKey(){ return "langs:"+state.user.toLowerCase(); }
+function setStatusLive(){
+  if(!state.checked) return;
+  setStatus("live", "live · " + timeAgo(state.checked));
+}
 
-async function fetchLanguages(repos){
-  const cached = store.get(langsCacheKey(), {});
-  const out = Object.assign({}, cached);
-  const queue = repos.filter(r => {
-    const c = cached[r.name];
-    return !c || !c.pushed || c.pushed !== r.pushedAt;
-  });
+function isExcludedRepo(name){
+  return (CONFIG.excludeRepos || []).some(n => String(n).toLowerCase() === String(name).toLowerCase());
+}
+
+function repoSignature(r){
+  return [r.name, r.stars, r.forks, r.size, r.pushedAt, r.fork, r.archived, r.description, r.language].join("\u0001");
+}
+
+async function fetchLanguagesFor(repos, user){
+  const out = {};
   let i = 0;
   const worker = async () => {
-    while(i < queue.length){
-      const r = queue[i++];
+    while(i < repos.length){
+      const r = repos[i++];
       try{
-        const langs = await api(`https://api.github.com/repos/${encodeURIComponent(state.user)}/${encodeURIComponent(r.name)}/languages`);
-        out[r.name] = { pushed: r.pushedAt, langs };
+        const map = await api(`https://api.github.com/repos/${encodeURIComponent(user)}/${encodeURIComponent(r.name)}/languages`);
+        out[r.name] = Object.fromEntries(
+          Object.entries(map).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        );
       }catch(e){
-        // keep whatever we had; a single failure shouldn't blank the chart
-        if(!out[r.name]) out[r.name] = { pushed: r.pushedAt, langs: r.language ? { [r.language]: Math.max(1, r.size) * 1024 } : {} };
+        // one repo failing shouldn't blank the chart
       }
     }
   };
   await Promise.all([worker(), worker(), worker(), worker()]);
-  const trimmed = {};
-  for(const r of repos){
-    if(out[r.name]) trimmed[r.name] = out[r.name].langs || {};
-  }
-  store.set(langsCacheKey(), Object.assign({}, ...Object.entries(out).map(([k,v]) => ({[k]: v}))));
-  return trimmed;
+  return out;
 }
 
-async function loadLive(opts = {}){
-  if(state.loading) return;
+/* The committed files are the baseline. This asks GitHub two questions
+   ("profile", "repos"), merges anything newer, and fetches language bytes
+   only for repos that are new or were pushed after the data was written.
+   So a normal check costs 2 requests, not one per repo. */
+async function syncLive(opts = {}){
+  if(state.loading) return false;
+  if(state.cooldownUntil && Date.now() < state.cooldownUntil && !opts.announce) return false;
+  if(typeof navigator !== "undefined" && navigator.onLine === false) return false;
+
+  const announce = !!opts.announce;
+  const user = state.user;
   state.loading = true;
-  hideBanner();
-  setStatus("loading");
   $("#refreshBtn").disabled = true;
-  $("#refreshIcon").innerHTML = '<span class="spin"></span>';
+  if(announce){
+    setStatus("loading", "checking github");
+    $("#refreshIcon").innerHTML = '<span class="spin"></span>';
+  }
 
   try{
-    const u = encodeURIComponent(state.user);
-    const [profile, rawRepos] = await Promise.all([
+    const u = encodeURIComponent(user);
+    const [profile, raw] = await Promise.all([
       api(`https://api.github.com/users/${u}`),
-      api(`https://api.github.com/users/${u}/repos?per_page=100&sort=pushed`)
+      api(`https://api.github.com/users/${u}/repos?per_page=100&sort=pushed&type=owner`)
     ]);
-    if(!Array.isArray(rawRepos)) throw new Error("bad-payload");
+    if(!Array.isArray(raw)) throw new Error("bad-payload");
 
-    const repos = rawRepos.map(normalizeRepo);
-    const langs = await fetchLanguages(repos);
+    const respected = isConfiguredUser(user);
+    const repos = raw
+      .filter(r => !(respected && isExcludedRepo(r.name)))
+      .map(r => normalizeRepo(r));
 
-    state.profile = {
-      login: profile.login,
-      name: profile.name,
-      avatar_url: profile.avatar_url,
-      bio: profile.bio,
-      public_repos: profile.public_repos,
-      followers: profile.followers,
-      following: profile.following,
-      created_at: profile.created_at
-    };
-    state.repos = repos;
-    state.langs = langs;
-    state.source = "live";
-    state.updated = Date.now();
-    recordSnapshot();
-    loadSnapshots();
+    const dataStamp = state.updated || 0;
+    const before = state.repos.map(repoSignature).sort().join("\n");
+    const after = repos.map(repoSignature).sort().join("\n");
+    const reposChanged = before !== after;
+    const profileChanged = !state.profile || ["login","name","avatar_url","bio","public_repos","followers","created_at"]
+      .some(k => (state.profile[k] ?? null) !== (profile[k] ?? null));
 
-    setStatus("live", "live");
-    renderAll();
-    if(!opts.silent) toast(`Synced ${repos.length} repos from @${profile.login}`);
+    // New repos have no byte counts yet; repos pushed after the committed
+    // snapshot may have a new mix. Everything else is already on disk.
+    const missing = repos.filter(r => !state.langs[r.name]);
+    const drifted = repos.filter(r => state.langs[r.name] && r.pushedAt > dataStamp);
+    const cap = state.repos.length ? 10 : 60;
+    const queue = missing.concat(drifted).slice(0, cap);
+    const freshLangs = queue.length ? await fetchLanguagesFor(queue, user) : {};
+    const langsChanged = Object.keys(freshLangs).some(name =>
+      JSON.stringify(state.langs[name] ?? null) !== JSON.stringify(freshLangs[name])
+    );
+
+    state.checked = Date.now();
+    state.cooldownUntil = 0;
+    hideBanner();
+
+    if(reposChanged || profileChanged || langsChanged){
+      state.profile = {
+        login: profile.login,
+        name: profile.name,
+        avatar_url: profile.avatar_url,
+        bio: profile.bio,
+        public_repos: profile.public_repos,
+        followers: profile.followers,
+        following: profile.following,
+        created_at: profile.created_at
+      };
+      if(reposChanged) state.repos = repos;
+      if(reposChanged || langsChanged){
+        const merged = Object.assign({}, state.langs, freshLangs);
+        const keep = {};
+        for(const r of state.repos) if(merged[r.name]) keep[r.name] = merged[r.name];
+        state.langs = keep;
+      }
+      state.source = "live";
+      state.updated = state.checked;
+      renderAll();
+      setStatusLive();
+      if(announce) toast(reposChanged ? `Live · ${repos.length} repos` : "Live data was newer");
+    }else{
+      setStatusLive();
+      if(announce) toast("Already up to date");
+    }
+    return true;
   }catch(err){
     const m = String(err && err.message || err);
-    setStatus(state.repos.length ? "seed" : "none", state.repos.length ? "cached" : "no data");
     if(m === "rate-limit"){
-      showBanner("GitHub’s anonymous API limit is used up for this hour. Showing the cached snapshot — add a token to lift the limit.", true);
-    } else if(m === "not-found"){
-      showBanner(`No GitHub user called “${state.user}”. Showing the cached snapshot.`, false);
-    } else {
-      showBanner("Couldn’t reach the GitHub API (" + m + "). Showing the cached snapshot.", true);
+      state.cooldownUntil = (err.reset && err.reset > Date.now()) ? err.reset : Date.now() + 10*60*1000;
+      if(announce){
+        showBanner("GitHub’s anonymous limit is used up until " + new Date(state.cooldownUntil).toLocaleTimeString() + ". The committed data is still on screen — add a token to keep live checks running.", true);
+      }
+    }else if(m === "not-found"){
+      if(announce) showBanner(`No GitHub user called “${user}”.`, false);
+    }else if(announce){
+      showBanner("Couldn’t reach the GitHub API (" + m + "). Committed data is still on screen.", true);
     }
+    if(state.repos.length) setStatus("repo", state.updated ? `data ${timeAgo(state.updated)}` : "repo data");
+    else setStatus("seed", "no data");
+    return false;
   }finally{
     state.loading = false;
     $("#refreshBtn").disabled = false;
-    $("#refreshIcon").textContent = "↻";
+    if(announce) $("#refreshIcon").textContent = "↻";
   }
 }
+
+/* Poll while the tab is visible (five minutes is 24 requests an hour) and
+   re-check when it comes back into focus. */
+let pollTimer = null, statusTimer = null;
+function onPageVisible(){
+  if(document.visibilityState !== "visible") return;
+  if(!state.checked || Date.now() - state.checked > 90*1000) syncLive();
+}
+function startLivePolling(){
+  if(!pollTimer){
+    pollTimer = setInterval(() => {
+      if(document.visibilityState === "visible") syncLive();
+    }, 5*60*1000);
+    statusTimer = setInterval(() => { if(!state.loading) setStatusLive(); }, 30*1000);
+    document.addEventListener("visibilitychange", onPageVisible);
+    window.addEventListener("focus", onPageVisible);
+  }
+}
+
 
 /* ============================================================
    Wiring
@@ -976,6 +1057,8 @@ async function boot(){
   if(await loadRepoData()){
     setStatus("repo", state.updated ? `data ${timeAgo(state.updated)}` : "repo data");
     renderAll();
+    startLivePolling();
+    syncLive();
     return;
   }
 
@@ -984,8 +1067,8 @@ async function boot(){
   state.profile = { login: state.user, name: state.user, avatar_url:"", bio:"", public_repos:0, followers:0, created_at:null };
   renderAll();
   setStatus("loading", "live fallback");
-  await loadLive({ silent:true });
-  if(state.source !== "live"){
+  const ok = await syncLive();
+  if(!ok){
     showBanner("No data/ files were found and the GitHub API didn’t answer. Run the “Update data” workflow, or serve the repo with serve.cmd.", false);
   }
 }
@@ -1002,10 +1085,14 @@ $("#userForm").addEventListener("submit", async e => {
 
   if(isConfiguredUser(v)){
     state.user = CONFIG.user;
+    state.checked = null;
+    state.cooldownUntil = 0;
     if(await loadRepoData()){
       setStatus("repo", state.updated ? `data ${timeAgo(state.updated)}` : "repo data");
       renderAll();
       hideBanner();
+      startLivePolling();
+      syncLive();
     }
     return;
   }
@@ -1017,6 +1104,8 @@ $("#userForm").addEventListener("submit", async e => {
   }
 
   state.user = v;
+  state.checked = null;
+  state.cooldownUntil = 0;
   loadSnapshots();
   // start empty for an unknown profile — never show another user's numbers
   state.profile = { login:v, name:v, avatar_url:"", bio:"", public_repos:0, followers:0, created_at:null };
@@ -1025,16 +1114,15 @@ $("#userForm").addEventListener("submit", async e => {
   state.source = "none";
   state.updated = null;
   renderAll();
-  loadLive();
+  syncLive();
 });
 
 $("#refreshBtn").addEventListener("click", async () => {
   if(isConfiguredUser(state.user)){
-    const ok = await reloadRepoData();
-    if(!ok) loadLive();
-  } else {
-    loadLive();
+    const ok = await reloadRepoData({ silent: true });
+    if(!ok) return;
   }
+  await syncLive({ announce: true });
 });
 
 $("#forkToggle").addEventListener("change", e => {
@@ -1059,7 +1147,8 @@ $("#tokenBtn").addEventListener("click", () => {
   if(t && t.trim()){
     try{ sessionStorage.setItem("ga:token", t.trim()); }catch(e){}
     hideBanner();
-    loadLive();
+    state.cooldownUntil = 0;
+    syncLive({ announce: true });
   }
 });
 

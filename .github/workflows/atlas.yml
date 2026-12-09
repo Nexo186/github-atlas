@@ -7,7 +7,7 @@ name: Atlas
 
 on:
   schedule:
-    - cron: "23 */6 * * *" # every 6 hours
+    - cron: "17 * * * *" # hourly; commits only when the numbers move
   workflow_dispatch:
   push:
     branches: [main]
@@ -31,6 +31,8 @@ jobs:
   update:
     name: Fetch data
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
       - uses: actions/checkout@v7
 
@@ -44,11 +46,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Commit changes
+        id: commit
         run: |
           if git diff --quiet -- data; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "Data unchanged — nothing to commit."
             exit 0
           fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
@@ -58,7 +63,9 @@ jobs:
   deploy:
     name: Deploy Pages
     needs: update
-    if: ${{ !cancelled() }}
+    # Scheduled runs that found nothing new have nothing to publish; pushes
+    # and manual runs always deploy, so page edits still go live.
+    if: ${{ !cancelled() && (needs.update.outputs.changed == 'true' || github.event_name != 'schedule') }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

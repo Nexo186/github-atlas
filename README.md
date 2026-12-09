@@ -28,8 +28,11 @@ serve.cmd                   local preview server
    list, and each repo's language byte counts.
 2. The script writes the five JSON files in `data/`. If any star count changed,
    it appends a new entry to `history.json` — otherwise the history stays put, so
-   that file only grows when something actually happened. `meta.json` records
-   when the last run was, so each run still produces a small commit.
+   that file only grows when something actually happened. Everything else is
+   sorted deterministically, and `meta.json`'s `generatedAt` only advances when
+   the numbers it describes move — so a run that finds nothing new produces no
+   diff and no commit. The schedule checks every 6 hours; the repository stays
+   quiet until your stats actually change.
 3. The job commits `data/` back to the repo and deploys the folder to Pages.
 4. `index.html` reads `config.json` and `data/*.json` on load. Percentages, the
    heat ranking, the `+n` star deltas and the sparklines are all computed in the
@@ -50,6 +53,12 @@ changes.
 | `title` | page title / brand text |
 | `historyLimit` | max snapshots kept in `history.json` (oldest dropped) |
 | `allowLiveLookup` | whether the username box may query other accounts live |
+| `excludeRepos` | repo names left out of the data (e.g. this dashboard's own repo) |
+
+`excludeRepos` matters more than it looks: a repo that receives the data commits
+gets a new `pushedAt` every time, so if the dashboard tracked itself each run
+would see a change, commit, and bump its own timestamp again — six-hourly commits
+forever. Leave the hosting repo out and the schedule stays quiet.
 
 ## Set up the repo
 

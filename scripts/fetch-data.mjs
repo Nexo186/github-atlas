@@ -69,6 +69,7 @@ async function main() {
   const config = {
     user: "",
     historyLimit: 250,
+    excludeRepos: [],
     ...(await readJson(path.join(ROOT, "config.json"), {}))
   };
   if (!config.user) fail("config.json is missing a \"user\" field.");
@@ -89,13 +90,26 @@ async function main() {
   }
   if (!raw.length) fail(`${user} has no public repositories to report.`);
 
+  // Repos to leave out of the dashboard. The repo that *hosts* the dashboard
+  // belongs here: every data commit bumps its own pushedAt, which would
+  // otherwise make the next run look like news and commit forever.
+  const excluded = new Set(
+    (Array.isArray(config.excludeRepos) ? config.excludeRepos : []).map((name) =>
+      String(name).toLowerCase()
+    )
+  );
+  const selected = raw.filter((r) => !excluded.has(r.name.toLowerCase()));
+  const skipped = raw.length - selected.length;
+  if (!selected.length) fail("Every repository was excluded by config.json.");
+  if (skipped) console.log(`  · skipping ${skipped} excluded repo${skipped === 1 ? "" : "s"}`);
+
   // ---- languages per repo (4 at a time, failures are non-fatal) ----
   const languages = {};
   let cursor = 0;
   let broken = 0;
   const worker = async () => {
-    while (cursor < raw.length) {
-      const repo = raw[cursor++];
+    while (cursor < selected.length) {
+      const repo = selected[cursor++];
       try {
         const map = await api(
           `/repos/${encodeURIComponent(user)}/${encodeURIComponent(repo.name)}/languages`
@@ -114,7 +128,7 @@ async function main() {
   await Promise.all([worker(), worker(), worker(), worker()]);
 
   // ---- normalise + sort for stable diffs ----
-  const repos = raw
+  const repos = selected
     .map((r) => ({
       name: r.name,
       description: r.description || "",
@@ -160,8 +174,55 @@ async function main() {
       bytesByLanguage[lang] = (bytesByLanguage[lang] || 0) + bytes;
     }
   }
+
+  await mkdir(DATA_DIR, { recursive: true });
+
+  // Workers fill `languages` in completion order; re-key by the (sorted) repo
+  // list so repeat runs are byte-identical.
+  const orderedLanguages = {};
+  for (const repo of repos) {
+    if (languages[repo.name]) orderedLanguages[repo.name] = languages[repo.name];
+  }
+
+  const output = {
+    "profile.json": {
+      login: profile.login,
+      name: profile.name,
+      avatar_url: profile.avatar_url,
+      bio: profile.bio,
+      html_url: profile.html_url,
+      public_repos: profile.public_repos,
+      followers: profile.followers,
+      following: profile.following,
+      created_at: profile.created_at
+    },
+    "repos.json": repos,
+    "languages.json": orderedLanguages,
+    "history.json": { snapshots }
+  };
+
+  // Everything above is deterministic (sorted repos, sorted language maps,
+  // history appended only on change), so a byte comparison tells us whether
+  // this run found anything new. A run with no news must not dirty the
+  // working tree — otherwise the scheduled workflow commits its own
+  // timestamp every six hours and the history becomes noise.
+  const before = {};
+  for (const name of Object.keys(output)) {
+    before[name] = await readJson(path.join(DATA_DIR, name), null);
+  }
+  const changed = Object.keys(output).some(
+    (name) => JSON.stringify(before[name]) !== JSON.stringify(output[name])
+  );
+
+  const metaFile = path.join(DATA_DIR, "meta.json");
+  const previousMeta = await readJson(metaFile, {});
   const meta = {
-    generatedAt: new Date().toISOString(),
+    // "When did the numbers last move" rather than "when did the cron last
+    // fire" — the page labels it as such.
+    generatedAt:
+      !changed && previousMeta.generatedAt
+        ? previousMeta.generatedAt
+        : new Date().toISOString(),
     user: profile.login,
     source: "github-actions",
     repoCount: repos.length,
@@ -172,34 +233,14 @@ async function main() {
     snapshotCount: snapshots.length
   };
 
-  // ---- write ----
-  await mkdir(DATA_DIR, { recursive: true });
-
-  // Workers fill `languages` in completion order; re-key by the (sorted) repo
-  // list so repeat runs are byte-identical.
-  const orderedLanguages = {};
-  for (const repo of repos) {
-    if (languages[repo.name]) orderedLanguages[repo.name] = languages[repo.name];
+  for (const [name, value] of Object.entries(output)) {
+    await writeJson(path.join(DATA_DIR, name), value);
   }
-
-  await writeJson(path.join(DATA_DIR, "profile.json"), {
-    login: profile.login,
-    name: profile.name,
-    avatar_url: profile.avatar_url,
-    bio: profile.bio,
-    html_url: profile.html_url,
-    public_repos: profile.public_repos,
-    followers: profile.followers,
-    following: profile.following,
-    created_at: profile.created_at
-  });
-  await writeJson(path.join(DATA_DIR, "repos.json"), repos);
-  await writeJson(path.join(DATA_DIR, "languages.json"), orderedLanguages);
-  await writeJson(historyFile, { snapshots });
-  await writeJson(path.join(DATA_DIR, "meta.json"), meta);
+  await writeJson(metaFile, meta);
 
   console.log(
     `✓ ${repos.length} repos · ${meta.languageCount} languages · ${snapshots.length} snapshots` +
+      (changed ? " · updated" : " · no change") +
       (broken ? ` · ${broken} language lookups failed` : "")
   );
 }

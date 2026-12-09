@@ -661,12 +661,12 @@ function renderHero(){
         <span class="pill">◷ joined ${esc(joined)}</span>
         <span class="pill">◈ ${fmtNum(p.public_repos ?? state.repos.length)} public repos</span>
         <span class="pill">◉ ${fmtNum(p.followers ?? 0)} followers</span>
-        <span class="pill" id="heroUpdated">${state.source === "repo" ? "generated" : "updated"} ${state.updated ? timeAgo(state.updated) : "—"}</span>
+        <span class="pill" id="heroUpdated" title="The numbers below last changed at this time. The workflow re-checks every 6 hours and only commits when something moved.">changed ${state.updated ? timeAgo(state.updated) : "—"}</span>
       </div>
     </div>
     <div class="hero-side">
       <a class="btn primary" href="https://github.com/${encodeURIComponent(p.login || state.user)}" target="_blank" rel="noopener">View profile ↗</a>
-      <span class="pill" id="heroSource">${state.source === "repo" ? "generated data" : state.source === "live" ? "live api" : "no data"}</span>
+      <span class="pill" id="heroSource">${state.source === "repo" ? "repo data" : state.source === "live" ? "live api" : "no data"}</span>
     </div>`;
 }
 

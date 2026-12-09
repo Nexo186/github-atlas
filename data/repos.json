@@ -54,6 +54,21 @@
     "url": "https://github.com/Nexo186/devpilot-bootcamp"
   },
   {
+    "name": "github-atlas",
+    "description": "",
+    "language": "HTML",
+    "stars": 0,
+    "forks": 0,
+    "size": 0,
+    "pushedAt": "2026-12-09T17:36:44Z",
+    "createdAt": "2026-12-09T17:36:36Z",
+    "fork": false,
+    "archived": false,
+    "topics": [],
+    "license": null,
+    "url": "https://github.com/Nexo186/github-atlas"
+  },
+  {
     "name": "house-repair-assistant",
     "description": "House Repair Assistant - college IT project. Simple repair guides for common home problems.",
     "language": "JavaScript",

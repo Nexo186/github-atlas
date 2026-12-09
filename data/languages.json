@@ -1,0 +1,95 @@
+{
+  "aurora-media-center": {
+    "Python": 163978,
+    "Shell": 2867,
+    "Batchfile": 1383
+  },
+  "chatter": {
+    "JavaScript": 125331,
+    "CSS": 20713,
+    "HTML": 12510,
+    "Batchfile": 2809
+  },
+  "devpilot-bootcamp": {
+    "HTML": 23794,
+    "Python": 12802,
+    "Batchfile": 3382,
+    "Shell": 879
+  },
+  "house-repair-assistant": {
+    "JavaScript": 41746,
+    "HTML": 3989,
+    "CSS": 2055,
+    "Batchfile": 317
+  },
+  "Javascript-calculator": {
+    "JavaScript": 5658,
+    "CSS": 2249,
+    "HTML": 1989
+  },
+  "Kardex-Profile-Registry": {
+    "JavaScript": 24853,
+    "CSS": 16179,
+    "HTML": 11613
+  },
+  "linux_project": {
+    "Shell": 12908
+  },
+  "macos-virtualbox": {
+    "Shell": 89092
+  },
+  "mn": {
+    "HTML": 10525,
+    "CSS": 9912,
+    "JavaScript": 3634
+  },
+  "MNMmp3_player": {
+    "JavaScript": 19593,
+    "CSS": 13666,
+    "Python": 11197,
+    "HTML": 5609
+  },
+  "ndrOS": {
+    "C": 132016,
+    "Assembly": 9035,
+    "Shell": 5641,
+    "PowerShell": 2590,
+    "Linker Script": 1617,
+    "Batchfile": 748
+  },
+  "nexo": {
+    "C++": 86888,
+    "PowerShell": 1435,
+    "Shell": 676,
+    "CMake": 512
+  },
+  "nexus-tools": {
+    "JavaScript": 387302,
+    "CSS": 55083,
+    "HTML": 2687,
+    "Batchfile": 950,
+    "Shell": 751
+  },
+  "not-folk": {
+    "JavaScript": 117396,
+    "CSS": 21131,
+    "Go": 17140,
+    "HTML": 12997
+  },
+  "override-codex": {
+    "JavaScript": 32208,
+    "Python": 13186,
+    "CSS": 7118,
+    "HTML": 2033
+  },
+  "tk-calculator": {
+    "Python": 4318
+  },
+  "Top-Secret": {
+    "HTML": 6677
+  },
+  "visit-alexandria": {
+    "HTML": 2805,
+    "CSS": 2109
+  }
+}

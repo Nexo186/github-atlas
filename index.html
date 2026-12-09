@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GitHub Atlas · @Nexo186</title>
+<meta name="description" content="Language mix and popular repo tracking for a GitHub profile." />
+<style>
+  :root{
+    --bg:#06070b;
+    --panel:rgba(255,255,255,.034);
+    --panel-2:rgba(255,255,255,.06);
+    --line:rgba(255,255,255,.075);
+    --line-2:rgba(255,255,255,.14);
+    --txt:#e9ecf5;
+    --muted:#8b91a7;
+    --faint:#5c6278;
+    --a1:#7c5cff;
+    --a2:#22d3ee;
+    --a3:#f472b6;
+    --ok:#34d399;
+    --warn:#fbbf24;
+    --r:18px;
+    --mono:"JetBrains Mono","SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans);
+    font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  ::selection{background:rgba(124,92,255,.35)}
+
+  /* ---------- ambient background ---------- */
+  .mesh{position:fixed;inset:-20% -10% auto;height:90vh;z-index:0;pointer-events:none;filter:blur(80px);opacity:.55}
+  .mesh::before,.mesh::after{content:"";position:absolute;border-radius:50%}
+  .mesh::before{width:44vw;height:44vw;left:-6vw;top:-6vw;background:radial-gradient(circle,rgba(124,92,255,.55),transparent 65%)}
+  .mesh::after{width:38vw;height:38vw;right:0;top:8vh;background:radial-gradient(circle,rgba(34,211,238,.38),transparent 65%)}
+  .grid-lines{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 30%,transparent 85%);
+    -webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 30%,transparent 85%);
+  }
+
+  /* ---------- shell ---------- */
+  .wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 24px 80px}
+  .topbar{
+    position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;
+    padding:14px 0;margin-bottom:26px;
+    background:linear-gradient(to bottom,rgba(6,7,11,.92),rgba(6,7,11,.72));
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em}
+  .brand .mark{
+    width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    background:conic-gradient(from 210deg,#7c5cff,#22d3ee,#f472b6,#7c5cff);
+    color:#08090f;font-size:14px;font-weight:900;box-shadow:0 0 20px -4px rgba(124,92,255,.7);
+  }
+  .brand small{display:block;font-family:var(--mono);font-size:9px;font-weight:500;letter-spacing:.22em;color:var(--faint);text-transform:uppercase;margin-top:-2px}
+  .grow{flex:1}
+  .userform{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:4px 4px 4px 11px}
+  .userform span{color:var(--faint);font-family:var(--mono);font-size:12px}
+  .userform input{width:112px;background:none;border:0;outline:0;color:var(--txt);font:inherit;font-size:13px;padding:5px 2px}
+  .userform button{border-radius:8px;padding:5px 10px;font-size:12px;background:var(--panel-2);border:1px solid var(--line)}
+  .userform button:hover{background:rgba(124,92,255,.22);border-color:rgba(124,92,255,.4)}
+  .btn{display:inline-flex;align-items:center;gap:7px;border-radius:11px;padding:8px 13px;font-size:12.5px;font-weight:550;
+    border:1px solid var(--line);background:var(--panel);transition:.18s ease;white-space:nowrap}
+  .btn:hover{background:var(--panel-2);border-color:var(--line-2);transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,rgba(124,92,255,.9),rgba(34,211,238,.75));color:#0a0b12;border-color:transparent;font-weight:650}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .btn .spin{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid rgba(255,255,255,.25);border-top-color:#fff;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.09em;
+    text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 9px}
+  .dot-live{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(52,211,153,.16)}
+  .dot-seed{width:6px;height:6px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 3px rgba(251,191,36,.14)}
+
+  /* ---------- cards ---------- */
+  .card{
+    position:relative;border:1px solid var(--line);border-radius:var(--r);
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.014));
+    box-shadow:0 24px 60px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);
+    overflow:hidden;
+  }
+  .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(120% 90% at 100% 0%,rgba(124,92,255,.10),transparent 60%)}
+  .card-pad{padding:22px 24px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .sec-head .idx{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--faint);padding:3px 7px;border:1px solid var(--line);border-radius:6px}
+  .sec-head h2{margin:0;font-size:13.5px;font-weight:600;letter-spacing:.02em;text-transform:uppercase}
+  .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+  .sec-head .right{display:flex;align-items:center;gap:8px}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:26px 28px;margin-bottom:16px}
+  .avatar-ring{position:relative;width:92px;height:92px;flex:none}
+  .avatar-ring::before{content:"";position:absolute;inset:-6px;border-radius:50%;
+    background:conic-gradient(from 140deg,#7c5cff,#22d3ee,#f472b6,#7c5cff);filter:blur(9px);opacity:.55}
+  .avatar-ring img{position:relative;width:92px;height:92px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.14);display:block;background:#11131b}
+  .who h1{margin:0;font-size:clamp(24px,3.4vw,34px);line-height:1.1;letter-spacing:-.03em;font-weight:700}
+  .who h1 span{color:var(--muted);font-weight:400}
+  .who .bio{margin:8px 0 0;color:var(--muted);font-size:13.5px;max-width:62ch}
+  .who .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .who .meta .pill{text-transform:none;letter-spacing:0;font-size:11px;color:var(--muted)}
+  .hero-side{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+
+  /* ---------- kpis ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .kpi{padding:16px 18px}
+  .kpi .lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  .kpi .val{font-family:var(--mono);font-size:27px;font-weight:600;letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums}
+  .kpi .sub{font-size:11px;color:var(--muted);margin-top:3px;display:flex;align-items:center;gap:6px}
+  .kpi .sub .up{color:var(--ok)}
+  .kpi .sub .flat{color:var(--faint)}
+
+  /* ---------- main grid ---------- */
+  .main-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.35fr);gap:16px;margin-bottom:16px;align-items:start}
+
+  /* ---------- language ---------- */
+  .lang-card .card-pad{display:flex;flex-direction:column;height:100%}
+  .lang-body{display:flex;gap:26px;align-items:center;flex:1}
+  .donut{position:relative;width:210px;height:210px;flex:none}
+  .donut svg{width:100%;height:100%;overflow:visible;transform:rotate(-90deg)}
+  .donut circle.seg{fill:none;stroke-width:19;stroke-linecap:butt;
+    transition:stroke-dasharray .9s cubic-bezier(.22,1,.36,1),opacity .2s,stroke-width .2s}
+  .donut circle.track{fill:none;stroke:rgba(255,255,255,.05);stroke-width:19}
+  .donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+  .donut-center .top-pct{font-family:var(--mono);font-size:29px;font-weight:600;letter-spacing:-.04em;line-height:1}
+  .donut-center .top-name{font-size:10.5px;color:var(--muted);margin-top:5px;max-width:96px;margin-inline:auto}
+  .donut-center .top-sub{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--faint);margin-top:8px;text-transform:uppercase}
+  .legend{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;max-height:460px;overflow:auto;padding-right:4px}
+  .legend::-webkit-scrollbar{width:5px}
+  .legend::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:4px}
+  .lang-row{display:grid;grid-template-columns:9px 84px 1fr 48px;align-items:center;gap:9px;
+    padding:5px 6px;border-radius:8px;text-align:left;width:100%;transition:.16s}
+  .lang-row:hover{background:rgba(255,255,255,.045)}
+  .lang-row.active{background:rgba(124,92,255,.14);box-shadow:inset 0 0 0 1px rgba(124,92,255,.3)}
+  .lang-row .sw{width:9px;height:9px;border-radius:3px;flex:none}
+  .lang-row .nm{font-size:12px;color:var(--txt);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lang-row .bar{height:4px;border-radius:3px;background:rgba(255,255,255,.06);overflow:hidden}
+  .lang-row .bar i{display:block;height:100%;border-radius:3px;transition:transform .8s cubic-bezier(.22,1,.36,1);transform-origin:left}
+  .lang-row .pc{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+  .lang-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--faint)}
+  .switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+  .switch input{position:absolute;opacity:0;pointer-events:none}
+  .switch .track{width:30px;height:17px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;transition:.2s;border:1px solid var(--line)}
+  .switch .track::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#8b91a7;transition:.2s}
+  .switch input:checked + .track{background:rgba(124,92,255,.55);border-color:rgba(124,92,255,.6)}
+  .switch input:checked + .track::after{transform:translateX(13px);background:#fff}
+
+  /* ---------- repo table ---------- */
+  .repo-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);transition:.16s}
+  .chip:hover{color:var(--txt);border-color:var(--line-2)}
+  .chip.on{color:#0b0c13;background:linear-gradient(135deg,#a795ff,#6ee7f9);border-color:transparent;font-weight:600}
+  .filter-note{display:none;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin:-4px 0 10px}
+  .filter-note.show{display:flex}
+  .filter-note button{color:var(--a2);font-size:11px;text-decoration:underline;text-underline-offset:2px}
+
+  .table{width:100%}
+  .thead,.trow{display:grid;grid-template-columns:minmax(0,1fr) 96px 84px 84px 88px 78px;gap:10px;align-items:center}
+  .thead{padding:0 10px 8px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint)}
+  .thead button{display:flex;align-items:center;gap:4px;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;padding:0;justify-self:start}
+  .thead .num{justify-self:end}
+  .thead button.on{color:var(--txt)}
+  .thead button .arw{opacity:0;transition:.15s}
+  .thead button.on .arw{opacity:1}
+  .tbody{display:flex;flex-direction:column;max-height:392px;overflow:auto;padding-top:4px;
+    mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);
+    -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent)}
+  .tbody::-webkit-scrollbar{width:6px}
+  .tbody::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:4px}
+  .trow{padding:9px 10px;border-radius:10px;transition:background .15s,transform .15s}
+  .trow:hover{background:rgba(255,255,255,.04)}
+  .trow.dim{opacity:.35}
+  .trow .main{min-width:0}
+  .trow .rname{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:560;letter-spacing:-.01em}
+  .trow .rname a{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .trow .rname a:hover{color:#a795ff}
+  .trow .tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line);padding:1px 5px;border-radius:4px;flex:none}
+  .trow .rdesc{font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+  .trow .rlang{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);overflow:hidden}
+  .trow .rlang .sw{width:8px;height:8px;border-radius:50%;flex:none}
+  .trow .rlang span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .trow .num{font-family:var(--mono);font-size:12px;text-align:right;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:flex-end;gap:5px}
+  .delta{font-family:var(--mono);font-size:9.5px;padding:1px 4px;border-radius:4px}
+  .delta.up{color:var(--ok);background:rgba(52,211,153,.12)}
+  .delta.down{color:#fb7185;background:rgba(251,113,133,.12)}
+  .delta.zero{color:var(--faint);background:rgba(255,255,255,.05)}
+  .heatcell{display:flex;align-items:center;gap:6px}
+  .heatbar{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}
+  .heatbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#22d3ee,#7c5cff)}
+  .trow .upd{font-family:var(--mono);font-size:10.5px;color:var(--faint);text-align:right;white-space:nowrap}
+  .spark{width:44px;height:14px;flex:none;opacity:.9}
+
+  /* ---------- banners ---------- */
+  .banner{display:none;align-items:center;gap:10px;padding:10px 14px;border-radius:11px;font-size:12px;margin-bottom:16px;
+    border:1px solid rgba(251,191,36,.3);background:rgba(251,191,36,.08);color:#f6d58a}
+  .banner.show{display:flex}
+  .banner button{margin-left:auto;font-size:11px;text-decoration:underline;color:inherit}
+
+  .hintbar{display:none;align-items:center;gap:10px;font-size:11.5px;line-height:1.45;
+    padding:9px 13px;border-radius:10px;margin-bottom:14px;
+    border:1px solid rgba(34,211,238,.24);background:rgba(34,211,238,.06);color:#a9e9f5}
+  .hintbar.show{display:flex}
+  .hintbar b{color:#d6f6fc;font-weight:600}
+  .hintbar code{font-family:var(--mono);font-size:10.5px;background:rgba(0,0,0,.3);padding:1px 5px;border-radius:4px;color:#cdeffa}
+  .hintbar button{margin-left:auto;font-size:14px;line-height:1;color:#a9e9f5;opacity:.7;padding:0 2px}
+  .hintbar button:hover{opacity:1}
+
+  .skeleton{color:var(--faint)}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);z-index:50;opacity:0;pointer-events:none;
+    background:rgba(18,20,30,.96);border:1px solid var(--line-2);border-radius:11px;padding:10px 16px;font-size:12.5px;
+    box-shadow:0 20px 50px -20px #000;transition:.22s}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px;font-size:10.5px;
+    color:var(--faint);font-family:var(--mono);letter-spacing:.04em}
+
+  @media (max-width:1020px){
+    .main-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:780px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:820px){
+    .hero{grid-template-columns:auto 1fr;padding:20px}
+    .hero-side{grid-column:1/-1;flex-direction:row;justify-content:flex-start;flex-wrap:wrap;align-items:center}
+    .lang-body{flex-direction:column;align-items:stretch;gap:18px}
+    .donut{margin:0 auto}
+    .thead{display:none}
+    .tbody{max-height:none}
+    .trow{grid-template-columns:1fr auto;row-gap:4px;padding:12px 8px;border-bottom:1px solid var(--line);border-radius:0}
+    .trow .rlang{grid-column:1;font-size:10.5px}
+    .trow .num.stars{grid-column:2;grid-row:1}
+    .trow .forks,.trow .heatcell,.trow .upd{display:none}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 14px 60px}
+    .kpis{grid-template-columns:1fr 1fr}
+    .kpi .val{font-size:22px}
+    .topbar{flex-wrap:wrap}
+    .userform{order:3;width:100%}
+    .userform input{flex:1;width:auto}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="mesh"></div>
+<div class="grid-lines"></div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">◈</div>
+      <div>GitHub Atlas<small>profile analytics</small></div>
+    </div>
+    <div class="grow"></div>
+    <form class="userform" id="userForm" autocomplete="off">
+      <span>@</span>
+      <input id="userInput" aria-label="GitHub username" spellcheck="false" value="Nexo186" />
+      <button type="submit">load</button>
+    </form>
+    <button class="btn" id="refreshBtn" title="Fetch live data from the GitHub API">
+      <span id="refreshIcon">↻</span> Refresh
+    </button>
+    <span class="pill" id="statusPill"><i class="dot-seed"></i> loading</span>
+  </header>
+
+  <div class="banner" id="banner">
+    <span id="bannerText"></span>
+    <button id="tokenBtn">add token</button>
+  </div>
+
+  <div class="hintbar" id="hintbar">
+    <span><b>Opened as a file.</b> Browsers throw away saved storage for <code>file://</code> pages, so star history resets on reload. Run <code>serve.cmd</code> (or <code>python -m http.server 8787</code> in this folder) and open <code>localhost:8787</code> to keep it.</span>
+    <button id="hintClose" aria-label="Dismiss">×</button>
+  </div>
+
+  <section class="card hero" id="hero"></section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <div class="main-grid">
+    <article class="card lang-card">
+      <div class="card-pad">
+        <div class="sec-head">
+          <span class="idx">01</span>
+          <h2>Language mix</h2>
+          <span class="rule"></span>
+          <span class="right"><label class="switch" title="Include forked repositories">
+            <input type="checkbox" id="forkToggle" />
+            <span class="track"></span>
+            <span style="font-size:10.5px;color:var(--muted)">forks</span>
+          </label></span>
+        </div>
+        <div class="lang-body">
+          <div class="donut">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="track" cx="100" cy="100" r="80"></circle>
+              <g id="donutSegs"></g>
+            </svg>
+            <div class="donut-center">
+              <div class="top-pct" id="topPct">—</div>
+              <div class="top-name" id="topName">loading</div>
+              <div class="top-sub">top language</div>
+            </div>
+          </div>
+          <div class="legend" id="legend"></div>
+        </div>
+        <div class="lang-foot">
+          <span id="langFoot">—</span>
+          <span id="langHint" style="color:var(--faint)">click a language to filter repos</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-pad">
+        <div class="sec-head">
+          <span class="idx">02</span>
+          <h2>Popular repos</h2>
+          <span class="rule"></span>
+          <span class="right"><span class="pill" id="trackPill">tracking</span></span>
+        </div>
+        <div class="filter-note" id="filterNote">
+          <span>filtered to <b id="filterName"></b></span>
+          <button id="clearFilter">clear</button>
+        </div>
+        <div class="table">
+          <div class="thead">
+            <div><span style="color:inherit">repository</span></div>
+            <div><span style="color:inherit">lang</span></div>
+            <button class="num" data-sort="stars">stars <span class="arw">↓</span></button>
+            <button class="num" data-sort="forks">forks <span class="arw">↓</span></button>
+            <button class="num" data-sort="heat">heat <span class="arw">↓</span></button>
+            <button class="num" data-sort="updated">updated <span class="arw">↓</span></button>
+          </div>
+          <div class="tbody" id="repoBody"></div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <span id="footLeft">github atlas · loading</span>
+    <span id="footRight">data © github · built for @Nexo186</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   Config — config.json is the single source of truth for which
+   account this dashboard tracks. It is read by this page and by
+   the GitHub Actions job that writes data/.
+   ============================================================ */
+const DEFAULT_CONFIG = {
+  user: "Nexo186",
+  title: "GitHub Atlas",
+  historyLimit: 250,
+  allowLiveLookup: true
+};
+let CONFIG = Object.assign({}, DEFAULT_CONFIG);
+/* GitHub linguist colours (tuned for dark backgrounds) */
+const LANG_COLORS = {
+  "JavaScript":"#f1e05a","TypeScript":"#4a8fe0","Python":"#4b8bbe","HTML":"#e34c26","CSS":"#a06fd8",
+  "C":"#7d8590","C++":"#f34b7d","C#":"#178600","Shell":"#89e051","Go":"#00add8","Rust":"#dea584",
+  "Java":"#b07219","Ruby":"#701516","PHP":"#a06fd8","Swift":"#f05138","Kotlin":"#a97bff","Dart":"#00b4ab",
+  "Assembly":"#a17a4b","Batchfile":"#c1f12e","PowerShell":"#4f8fd6","CMake":"#da3434","Linker Script":"#c084fc",
+  "Lua":"#6b8ad1","Makefile":"#6d8086","Vue":"#41b883","Svelte":"#ff3e00","SCSS":"#c6538c","Nix":"#7e7eff"
+};
+const FALLBACK_PALETTE = ["#7c5cff","#22d3ee","#f472b6","#34d399","#fbbf24","#60a5fa","#f97316","#c084fc"];
+const colorCache = {};
+function langColor(lang){
+  if(LANG_COLORS[lang]) return LANG_COLORS[lang];
+  if(!colorCache[lang]){
+    let h = 0;
+    for(let i=0;i<lang.length;i++) h = (h*31 + lang.charCodeAt(i)) >>> 0;
+    colorCache[lang] = FALLBACK_PALETTE[h % FALLBACK_PALETTE.length];
+  }
+  return colorCache[lang];
+}
+
+/* ============================================================
+   Small helpers
+   ============================================================ */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const store = {
+  get(k, d){
+    try{ const v = localStorage.getItem("ga:"+k); return v == null ? d : JSON.parse(v); }
+    catch(e){ return d; }
+  },
+  set(k, v){ try{ localStorage.setItem("ga:"+k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem("ga:"+k); }catch(e){} }
+};
+
+function fmtNum(n){
+  n = Number(n)||0;
+  if(n >= 1e6) return (n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,"")+"m";
+  if(n >= 1e3) return (n/1e3).toFixed(n>=1e4?0:1).replace(/\.0$/,"")+"k";
+  return String(n);
+}
+function fmtBytes(b){
+  if(b >= 1073741824) return (b/1073741824).toFixed(1)+" GB";
+  if(b >= 1048576) return (b/1048576).toFixed(1)+" MB";
+  if(b >= 1024) return Math.round(b/1024)+" KB";
+  return Math.round(b)+" B";
+}
+function pct(p){
+  if(p >= 10) return p.toFixed(1).replace(/\.0$/,"")+"%";
+  if(p >= 1) return p.toFixed(1)+"%";
+  if(p >= .1) return p.toFixed(2)+"%";
+  return p.toFixed(2)+"%";
+}
+function timeAgo(dateLike){
+  const d = new Date(dateLike).getTime();
+  if(!d) return "—";
+  const s = Math.max(0, (Date.now()-d)/1000);
+  if(s < 60) return "just now";
+  const m = s/60, h = m/60, dd = h/24, mo = dd/30.4, y = dd/365;
+  if(m < 60) return Math.floor(m)+"m ago";
+  if(h < 24) return Math.floor(h)+"h ago";
+  if(dd < 31) return Math.floor(dd)+"d ago";
+  if(mo < 12) return Math.floor(mo)+"mo ago";
+  return Math.floor(y)+"y ago";
+}
+function dayDiff(dateLike){ return (Date.now()-new Date(dateLike).getTime())/86400000; }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function animateNum(el, to, format=fmtNum){
+  if(REDUCED){ el.textContent = format(to); return; }
+  const from = Number(el.dataset.v || 0);
+  el.dataset.v = to;
+  const t0 = performance.now(), dur = 650;
+  function tick(t){
+    const k = Math.min(1, (t-t0)/dur);
+    const e = 1 - Math.pow(1-k, 3);
+    el.textContent = format(from + (to-from)*e);
+    if(k < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+/* ============================================================
+   State
+   ============================================================ */
+const state = {
+  user: "",
+  includeForks: store.get("includeForks", false),
+  sort: store.get("sort", "heat"),
+  langFilter: null,
+  profile: null,
+  repos: [],
+  langs: {},
+  snapshots: [],
+  source: "none",
+  updated: null,
+  notice: null,
+  loading: false
+};
+
+function normalizeRepo(r){
+  return {
+    name: r.name,
+    description: r.description || "",
+    language: r.language || null,
+    stars: r.stargazers_count ?? r.stars ?? 0,
+    forks: r.forks_count ?? r.forks ?? 0,
+    size: r.size ?? 0,
+    pushedAt: new Date(r.pushed_at || r.pushedAt || 0).getTime(),
+    createdAt: new Date(r.created_at || r.createdAt || 0).getTime(),
+    fork: !!(r.fork ?? r.isFork),
+    topics: Array.isArray(r.topics) ? r.topics.slice() : [],
+    license: (r.license && (r.license.spdx_id || r.license.key)) || r.license || null,
+    url: r.html_url || r.url || ("https://github.com/"+state.user+"/"+r.name),
+    archived: !!r.archived
+  };
+}
+
+/* ============================================================
+   Repo data — data/*.json is written by
+   .github/workflows/update-data.yml and committed by the bot.
+   ============================================================ */
+async function getJSON(path){
+  try{
+    const res = await fetch(path, { cache: "no-store" });
+    if(!res.ok) return null;
+    return await res.json();
+  }catch(e){ return null; }
+}
+
+async function loadConfig(){
+  const cfg = await getJSON("config.json");
+  CONFIG = Object.assign({}, DEFAULT_CONFIG, cfg || {});
+  document.title = `${CONFIG.title} · @${CONFIG.user}`;
+  const brand = $(".brand > div:not(.mark)");
+  if(brand) brand.innerHTML = `${esc(CONFIG.title)}<small>profile analytics</small>`;
+}
+
+async function loadRepoData(){
+  const [profile, repos, languages, historyFile, meta] = await Promise.all([
+    getJSON("data/profile.json"),
+    getJSON("data/repos.json"),
+    getJSON("data/languages.json"),
+    getJSON("data/history.json"),
+    getJSON("data/meta.json")
+  ]);
+  if(!profile || !Array.isArray(repos)){
+    state.source = "none";
+    return false;
+  }
+
+  state.profile = profile;
+  state.repos = repos.map(normalizeRepo);
+  state.langs = (languages && typeof languages === "object") ? languages : {};
+
+  const snaps = (historyFile && Array.isArray(historyFile.snapshots)) ? historyFile.snapshots : [];
+  state.snapshots = snaps
+    .map(x => ({ t: new Date(x.t).getTime(), s: x.stars || x.s || {} }))
+    .filter(x => x.t);
+
+  state.updated = (meta && meta.generatedAt) ? new Date(meta.generatedAt).getTime() : null;
+  state.source = "repo";
+  return true;
+}
+
+async function reloadRepoData(){
+  const ok = await loadRepoData();
+  if(!ok){
+    toast("No data/ files found");
+    return false;
+  }
+  setStatus("repo", state.updated ? `data ${timeAgo(state.updated)}` : "repo data");
+  renderAll();
+  hideBanner();
+  toast("Reloaded data/*.json");
+  return true;
+}
+
+/* ============================================================
+   Language stats
+   ============================================================ */
+function languageStats(){
+  const langs = state.langs || {};
+  const repos = state.repos.filter(r => state.includeForks || !r.fork);
+  const totals = {};
+  let grand = 0;
+  for(const r of repos){
+    const entry = langs[r.name];
+    if(entry && Object.keys(entry).length){
+      for(const [l, b] of Object.entries(entry)){
+        if(!b) continue;
+        totals[l] = (totals[l]||0) + b;
+        grand += b;
+      }
+    } else if(r.language){
+      // graceful fallback when a repo's language byte map is unavailable
+      const approx = Math.max(1, r.size) * 1024;
+      totals[r.language] = (totals[r.language]||0) + approx;
+      grand += approx;
+    }
+  }
+  const list = Object.entries(totals)
+    .map(([name, bytes]) => ({ name, bytes, pct: grand ? bytes/grand*100 : 0 }))
+    .sort((a,b) => b.bytes - a.bytes);
+  return { list, total: grand };
+}
+
+/* ============================================================
+   Star snapshots — the "tracking" half of popular-repo tracking
+   ============================================================ */
+function snapshotKey(){ return "snapshots:"+state.user.toLowerCase(); }
+function loadSnapshots(){
+  const arr = store.get(snapshotKey(), []);
+  state.snapshots = Array.isArray(arr) ? arr.filter(s => s && s.t && s.s) : [];
+}
+function recordSnapshot(){
+  const stars = {};
+  for(const r of state.repos) stars[r.name] = r.stars;
+  const now = Date.now();
+  const arr = state.snapshots;
+  const last = arr[arr.length-1];
+  if(last && now - last.t < 30*60*1000){
+    last.s = stars;                 // same session — keep one fresh point
+    last.t = Math.max(last.t, now-1);
+  } else {
+    arr.push({ t: now, s: stars });
+  }
+  if(arr.length > 60) arr.splice(0, arr.length-60);
+  store.set(snapshotKey(), arr);
+}
+function deltaFor(name, current){
+  if(!state.snapshots.length) return 0;
+  const base = state.snapshots[0].s;
+  if(!(name in base)) return 0;
+  return current - base[name];
+}
+function sparkFor(name){
+  const pts = state.snapshots.map(s => s.s[name]).filter(v => typeof v === "number");
+  if(pts.length < 2) return "";
+  const min = Math.min(...pts), max = Math.max(...pts);
+  const span = Math.max(1, max-min);
+  const w = 44, h = 14;
+  const d = pts.map((v,i) => {
+    const x = (i/(pts.length-1))*w;
+    const y = h - ((v-min)/span)*(h-2) - 1;
+    return (i ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+  }).join(" ");
+  return '<svg class="spark" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><path d="'+d+'" fill="none" stroke="#22d3ee" stroke-width="1.2" opacity=".85"/></svg>';
+}
+
+function forkIcon(){
+  return '<svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor" style="opacity:.45;flex:none" aria-hidden="true"><path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg>';
+}
+
+/* ============================================================
+   Heat score: recency + traction + weight, normalised 0–100
+   ============================================================ */
+function heatOf(r){
+  const days = Math.max(0, dayDiff(r.pushedAt));
+  const recency = 46 * Math.exp(-days/45);
+  const traction = 22 * Math.log10(1 + r.stars*4 + r.forks*2);
+  const weight = 10 * Math.log10(1 + Math.max(0, r.size)/50);
+  return recency + traction + weight;
+}
+
+/* ============================================================
+   Renderers
+   ============================================================ */
+function renderHero(){
+  const p = state.profile || {};
+  const joined = p.created_at ? new Date(p.created_at).toLocaleDateString(undefined,{month:"short",year:"numeric"}) : "—";
+  const initial = (p.name || p.login || state.user || "?").trim().charAt(0).toUpperCase();
+  const avatar = p.avatar_url || ("data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="92" height="92"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="92" height="92" fill="url(#g)"/><text x="46" y="66" font-family="sans-serif" font-size="44" font-weight="700" fill="#0a0b12" text-anchor="middle">' + initial + '</text></svg>'
+  ));
+  $("#hero").innerHTML = `
+    <div class="avatar-ring"><img src="${esc(avatar)}" alt="${esc(p.login||"avatar")}" loading="lazy" /></div>
+    <div class="who">
+      <h1>${esc(p.name || p.login || state.user)} <span>@${esc(p.login || state.user)}</span></h1>
+      <p class="bio">${esc(p.bio || "No bio yet.")}</p>
+      <div class="meta">
+        <span class="pill">◷ joined ${esc(joined)}</span>
+        <span class="pill">◈ ${fmtNum(p.public_repos ?? state.repos.length)} public repos</span>
+        <span class="pill">◉ ${fmtNum(p.followers ?? 0)} followers</span>
+        <span class="pill" id="heroUpdated">${state.source === "repo" ? "generated" : "updated"} ${state.updated ? timeAgo(state.updated) : "—"}</span>
+      </div>
+    </div>
+    <div class="hero-side">
+      <a class="btn primary" href="https://github.com/${encodeURIComponent(p.login || state.user)}" target="_blank" rel="noopener">View profile ↗</a>
+      <span class="pill" id="heroSource">${state.source === "repo" ? "generated data" : state.source === "live" ? "live api" : "no data"}</span>
+    </div>`;
+}
+
+function renderKpis(){
+  const repos = state.repos;
+  const owned = repos.filter(r => !r.fork);
+  const stars = repos.reduce((a,r)=>a+r.stars,0);
+  const forks = repos.reduce((a,r)=>a+r.forks,0);
+  const { list } = languageStats();
+  const starsDelta = repos.reduce((a,r)=>a+deltaFor(r.name, r.stars), 0);
+  const toddlers = repos.filter(r => dayDiff(r.pushedAt) <= 30).length;
+
+  const cards = [
+    { lab:"total stars", val: stars, sub: starsDelta ? `<span class="up">▲ ${starsDelta} since tracking began</span>` : `<span class="flat">tracking starts now</span>` },
+    { lab:"forks", val: forks, sub: `<span class="flat">${fmtNum(owned.length)} repos you own</span>` },
+    { lab:"repos", val: repos.length, sub: `<span class="flat">${toddlers} touched in 30 days</span>` },
+    { lab:"languages", val: list.length, sub: `<span class="flat">${fmtBytes(languageStats().total)} of code analysed</span>` }
+  ];
+  $("#kpis").innerHTML = cards.map(c => `
+    <div class="card kpi">
+      <div class="lab">${c.lab}</div>
+      <div class="val" data-n="${c.val}">0</div>
+      <div class="sub">${c.sub}</div>
+    </div>`).join("");
+  $$("#kpis .val").forEach(el => animateNum(el, Number(el.dataset.n)));
+}
+
+function renderLanguages(){
+  const { list, total } = languageStats();
+  const segs = $("#donutSegs");
+  const legend = $("#legend");
+  const C = 2 * Math.PI * 80;
+  const gapDeg = list.length > 1 ? 2.4 : 0;
+  const gap = (gapDeg/360) * C;
+
+  // group tiny slices into "Other" for the donut only
+  const donutSlices = [];
+  let other = 0;
+  for(const l of list){
+    if(l.pct < 0.9 && list.length > 6){ other += l.pct; }
+    else donutSlices.push(l);
+  }
+  if(other > 0.01) donutSlices.push({ name:"Other", pct: other, bytes: 0, isOther:true, color:"#4b5162" });
+
+  let offset = 0;
+  segs.innerHTML = donutSlices.map((s, i) => {
+    const len = (s.pct/100)*C;
+    const visible = Math.max(0, len - gap);
+    const col = s.isOther ? "#4b5162" : langColor(s.name);
+    const active = !state.langFilter || state.langFilter === s.name;
+    const el = `<circle class="seg" cx="100" cy="100" r="80"
+        stroke="${col}" stroke-dasharray="0 ${C.toFixed(2)}"
+        stroke-dashoffset="${(-offset).toFixed(2)}"
+        data-len="${visible.toFixed(2)}" data-c="${C.toFixed(2)}"
+        style="opacity:${active?1:.25}"></circle>`;
+    offset += len;
+    return el;
+  }).join("");
+
+  requestAnimationFrame(() => {
+    $$("#donutSegs .seg").forEach((el, i) => {
+      setTimeout(() => {
+        el.setAttribute("stroke-dasharray", `${el.dataset.len} ${el.dataset.c}`);
+      }, REDUCED ? 0 : i*55);
+    });
+  });
+
+  const top = list[0];
+  $("#topPct").textContent = top ? pct(top.pct) : "—";
+  $("#topName").textContent = top ? top.name : "no data";
+
+  legend.innerHTML = list.map(l => `
+    <button class="lang-row ${state.langFilter === l.name ? "active" : ""}" data-lang="${esc(l.name)}" title="${esc(l.name)} — ${fmtBytes(l.bytes)}">
+      <span class="sw" style="background:${langColor(l.name)}"></span>
+      <span class="nm">${esc(l.name)}</span>
+      <span class="bar"><i style="width:${Math.max(1.5, l.pct)}%;background:${langColor(l.name)}"></i></span>
+      <span class="pc">${pct(l.pct)}</span>
+    </button>`).join("");
+
+  $$("#legend .lang-row").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const l = btn.dataset.lang;
+      state.langFilter = state.langFilter === l ? null : l;
+      renderLanguages();
+      renderRepos();
+    });
+  });
+
+  $("#langFoot").textContent = `${list.length} languages · ${fmtBytes(total)} analysed · ${state.includeForks ? "forks included" : "own repos only"}`;
+  $("#langHint").textContent = state.langFilter ? "showing " + state.langFilter : "click a language to filter repos";
+}
+
+function renderRepos(){
+  const includeForks = state.includeForks;
+  let rows = state.repos.filter(r => includeForks || !r.fork);
+  if(state.langFilter){
+    rows = rows.filter(r => {
+      const entry = state.langs[r.name];
+      if(entry && state.langFilter in entry) return true;
+      return r.language === state.langFilter;
+    });
+  }
+  const maxHeat = Math.max(1, ...rows.map(heatOf));
+  const sorters = {
+    stars: (a,b) => b.stars - a.stars || b.pushedAt - a.pushedAt,
+    forks: (a,b) => b.forks - a.forks || b.stars - a.stars,
+    updated: (a,b) => b.pushedAt - a.pushedAt,
+    heat: (a,b) => heatOf(b) - heatOf(a),
+    size: (a,b) => b.size - a.size
+  };
+  rows.sort(sorters[state.sort] || sorters.heat);
+
+  $("#repoBody").innerHTML = rows.length ? rows.map(r => {
+    const d = deltaFor(r.name, r.stars);
+    const deltaHtml = d > 0 ? `<span class="delta up">+${d}</span>`
+      : d < 0 ? `<span class="delta down">${d}</span>`
+      : (state.snapshots.length > 1 ? `<span class="delta zero">±0</span>` : "");
+    const heat = Math.round((heatOf(r)/maxHeat)*100);
+    return `
+      <div class="trow" data-repo="${esc(r.name)}">
+        <div class="main">
+          <div class="rname">
+            <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)}</a>
+            ${r.fork ? '<span class="tag">fork</span>' : ''}
+          </div>
+          <div class="rdesc">${esc(r.description || "no description")}</div>
+        </div>
+        <div class="rlang"><span class="sw" style="background:${r.language ? langColor(r.language) : "#4b5162"}"></span><span>${esc(r.language || "—")}</span></div>
+        <div class="num stars">★ ${fmtNum(r.stars)} ${deltaHtml}</div>
+        <div class="num forks" title="forks">${forkIcon()} ${fmtNum(r.forks)}</div>
+        <div class="heatcell" title="heat: recency + traction">
+          <span class="heatbar"><i style="width:${heat}%"></i></span>
+          ${sparkFor(r.name)}
+        </div>
+        <div class="upd">${timeAgo(r.pushedAt)}</div>
+      </div>`;
+  }).join("") : `<div style="padding:24px;color:var(--faint);font-size:12px">No repositories match this filter.</div>`;
+
+  $$(".thead button").forEach(b => b.classList.toggle("on", b.dataset.sort === state.sort));
+
+  const note = $("#filterNote");
+  note.classList.toggle("show", !!state.langFilter);
+  if(state.langFilter) $("#filterName").textContent = state.langFilter;
+
+  const snaps = state.snapshots.length;
+  const liveish = state.source === "live" || state.source === "repo";
+  $("#trackPill").innerHTML = `<i class="${liveish ? "dot-live" : "dot-seed"}"></i>${snaps} snapshot${snaps===1?"":"s"}`;
+}
+
+function renderAll(){
+  renderHero();
+  renderKpis();
+  renderLanguages();
+  renderRepos();
+  $("#footLeft").textContent = `${(CONFIG.title || "github atlas").toLowerCase()} · ${state.source === "repo" ? "repo data" : state.source === "live" ? "live" : "no data"} · ${state.repos.length} repos`;
+  $("#footRight").textContent = `data © github · built for @${state.profile?.login || state.user}`;
+}
+
+/* ============================================================
+   Live data
+   ============================================================ */
+function setStatus(mode, text){
+  const pill = $("#statusPill");
+  if(mode === "loading"){
+    pill.innerHTML = `<i class="spin"></i> ${text || "syncing"}`;
+  } else if(mode === "live" || mode === "repo"){
+    pill.innerHTML = `<i class="dot-live"></i> ${text || "live"}`;
+  } else {
+    pill.innerHTML = `<i class="dot-seed"></i> ${text || "no data"}`;
+  }
+}
+
+function showBanner(msg, showToken){
+  const b = $("#banner");
+  $("#bannerText").textContent = msg;
+  $("#tokenBtn").style.display = showToken ? "" : "none";
+  b.classList.add("show");
+}
+function hideBanner(){ $("#banner").classList.remove("show"); }
+
+let toastTimer = null;
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function getToken(){ try{ return sessionStorage.getItem("ga:token") || ""; }catch(e){ return ""; } }
+
+async function api(url){
+  const headers = { "Accept":"application/vnd.github+json" };
+  const token = getToken();
+  if(token) headers["Authorization"] = "Bearer " + token;
+  const res = await fetch(url, { headers });
+  if(res.status === 403 || res.status === 429){
+    const remaining = res.headers.get("x-ratelimit-remaining");
+    if(remaining === "0") throw new Error("rate-limit");
+  }
+  if(res.status === 404) throw new Error("not-found");
+  if(!res.ok) throw new Error("http-" + res.status);
+  return res.json();
+}
+
+function langsCacheKey(){ return "langs:"+state.user.toLowerCase(); }
+
+async function fetchLanguages(repos){
+  const cached = store.get(langsCacheKey(), {});
+  const out = Object.assign({}, cached);
+  const queue = repos.filter(r => {
+    const c = cached[r.name];
+    return !c || !c.pushed || c.pushed !== r.pushedAt;
+  });
+  let i = 0;
+  const worker = async () => {
+    while(i < queue.length){
+      const r = queue[i++];
+      try{
+        const langs = await api(`https://api.github.com/repos/${encodeURIComponent(state.user)}/${encodeURIComponent(r.name)}/languages`);
+        out[r.name] = { pushed: r.pushedAt, langs };
+      }catch(e){
+        // keep whatever we had; a single failure shouldn't blank the chart
+        if(!out[r.name]) out[r.name] = { pushed: r.pushedAt, langs: r.language ? { [r.language]: Math.max(1, r.size) * 1024 } : {} };
+      }
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
+  const trimmed = {};
+  for(const r of repos){
+    if(out[r.name]) trimmed[r.name] = out[r.name].langs || {};
+  }
+  store.set(langsCacheKey(), Object.assign({}, ...Object.entries(out).map(([k,v]) => ({[k]: v}))));
+  return trimmed;
+}
+
+async function loadLive(opts = {}){
+  if(state.loading) return;
+  state.loading = true;
+  hideBanner();
+  setStatus("loading");
+  $("#refreshBtn").disabled = true;
+  $("#refreshIcon").innerHTML = '<span class="spin"></span>';
+
+  try{
+    const u = encodeURIComponent(state.user);
+    const [profile, rawRepos] = await Promise.all([
+      api(`https://api.github.com/users/${u}`),
+      api(`https://api.github.com/users/${u}/repos?per_page=100&sort=pushed`)
+    ]);
+    if(!Array.isArray(rawRepos)) throw new Error("bad-payload");
+
+    const repos = rawRepos.map(normalizeRepo);
+    const langs = await fetchLanguages(repos);
+
+    state.profile = {
+      login: profile.login,
+      name: profile.name,
+      avatar_url: profile.avatar_url,
+      bio: profile.bio,
+      public_repos: profile.public_repos,
+      followers: profile.followers,
+      following: profile.following,
+      created_at: profile.created_at
+    };
+    state.repos = repos;
+    state.langs = langs;
+    state.source = "live";
+    state.updated = Date.now();
+    recordSnapshot();
+    loadSnapshots();
+
+    setStatus("live", "live");
+    renderAll();
+    if(!opts.silent) toast(`Synced ${repos.length} repos from @${profile.login}`);
+  }catch(err){
+    const m = String(err && err.message || err);
+    setStatus(state.repos.length ? "seed" : "none", state.repos.length ? "cached" : "no data");
+    if(m === "rate-limit"){
+      showBanner("GitHub’s anonymous API limit is used up for this hour. Showing the cached snapshot — add a token to lift the limit.", true);
+    } else if(m === "not-found"){
+      showBanner(`No GitHub user called “${state.user}”. Showing the cached snapshot.`, false);
+    } else {
+      showBanner("Couldn’t reach the GitHub API (" + m + "). Showing the cached snapshot.", true);
+    }
+  }finally{
+    state.loading = false;
+    $("#refreshBtn").disabled = false;
+    $("#refreshIcon").textContent = "↻";
+  }
+}
+
+/* ============================================================
+   Wiring
+   ============================================================ */
+async function boot(){
+  if(location.protocol === "file:"){
+    $("#hintbar").classList.add("show");
+    $("#hintClose").addEventListener("click", () => $("#hintbar").classList.remove("show"));
+  }
+  $("#forkToggle").checked = state.includeForks;
+
+  await loadConfig();
+  state.user = CONFIG.user;
+  $("#userInput").value = state.user;
+
+  if(await loadRepoData()){
+    setStatus("repo", state.updated ? `data ${timeAgo(state.updated)}` : "repo data");
+    renderAll();
+    return;
+  }
+
+  // No committed data (opened as file://, or data/ not generated yet).
+  // Fall back to the GitHub API so the page is never blank.
+  state.profile = { login: state.user, name: state.user, avatar_url:"", bio:"", public_repos:0, followers:0, created_at:null };
+  renderAll();
+  setStatus("loading", "live fallback");
+  await loadLive({ silent:true });
+  if(state.source !== "live"){
+    showBanner("No data/ files were found and the GitHub API didn’t answer. Run the “Update data” workflow, or serve the repo with serve.cmd.", false);
+  }
+}
+
+function isConfiguredUser(name){
+  return String(name).toLowerCase() === String(CONFIG.user).toLowerCase();
+}
+
+$("#userForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const v = $("#userInput").value.trim().replace(/^@/, "");
+  if(!v) return;
+  state.langFilter = null;
+
+  if(isConfiguredUser(v)){
+    state.user = CONFIG.user;
+    if(await loadRepoData()){
+      setStatus("repo", state.updated ? `data ${timeAgo(state.updated)}` : "repo data");
+      renderAll();
+      hideBanner();
+    }
+    return;
+  }
+
+  if(!CONFIG.allowLiveLookup){
+    $("#userInput").value = state.user;
+    showBanner(`Only @${CONFIG.user} is precomputed in data/. Set "allowLiveLookup": true in config.json to query other accounts live.`, false);
+    return;
+  }
+
+  state.user = v;
+  loadSnapshots();
+  // start empty for an unknown profile — never show another user's numbers
+  state.profile = { login:v, name:v, avatar_url:"", bio:"", public_repos:0, followers:0, created_at:null };
+  state.repos = [];
+  state.langs = {};
+  state.source = "none";
+  state.updated = null;
+  renderAll();
+  loadLive();
+});
+
+$("#refreshBtn").addEventListener("click", async () => {
+  if(isConfiguredUser(state.user)){
+    const ok = await reloadRepoData();
+    if(!ok) loadLive();
+  } else {
+    loadLive();
+  }
+});
+
+$("#forkToggle").addEventListener("change", e => {
+  state.includeForks = e.target.checked;
+  store.set("includeForks", state.includeForks);
+  renderKpis(); renderLanguages(); renderRepos();
+});
+
+$$(".thead button").forEach(b => b.addEventListener("click", () => {
+  state.sort = b.dataset.sort;
+  store.set("sort", state.sort);
+  renderRepos();
+}));
+
+$("#clearFilter").addEventListener("click", () => {
+  state.langFilter = null;
+  renderLanguages(); renderRepos();
+});
+
+$("#tokenBtn").addEventListener("click", () => {
+  const t = window.prompt("Paste a GitHub token with public read access (stored in sessionStorage only, cleared when you close the tab):");
+  if(t && t.trim()){
+    try{ sessionStorage.setItem("ga:token", t.trim()); }catch(e){}
+    hideBanner();
+    loadLive();
+  }
+});
+
+boot();
+</script>
+</body>
+</html>

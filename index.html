@@ -929,6 +929,7 @@ async function syncLive(opts = {}){
 
   const announce = !!opts.announce;
   const user = state.user;
+  const repoBacked = state.source === "repo";
   state.loading = true;
   $("#refreshBtn").disabled = true;
   if(announce){
@@ -991,6 +992,9 @@ async function syncLive(opts = {}){
       }
       state.source = "live";
       state.updated = state.checked;
+      // Only live-only views (other usernames, or no data/ files) keep local
+      // history; the configured account's history is committed by the job.
+      if(!repoBacked) recordSnapshot();
       renderAll();
       setStatusLive();
       if(announce) toast(reposChanged ? `Live · ${repos.length} repos` : "Live data was newer");
@@ -1065,6 +1069,7 @@ async function boot(){
   // No committed data (opened as file://, or data/ not generated yet).
   // Fall back to the GitHub API so the page is never blank.
   state.profile = { login: state.user, name: state.user, avatar_url:"", bio:"", public_repos:0, followers:0, created_at:null };
+  loadSnapshots();
   renderAll();
   setStatus("loading", "live fallback");
   const ok = await syncLive();

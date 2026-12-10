@@ -54,6 +54,21 @@
     "url": "https://github.com/Nexo186/devpilot-bootcamp"
   },
   {
+    "name": "DotNetMp3Player",
+    "description": "",
+    "language": "C#",
+    "stars": 0,
+    "forks": 0,
+    "size": 7,
+    "pushedAt": "2026-12-09T16:43:35Z",
+    "createdAt": "2026-12-09T16:40:43Z",
+    "fork": false,
+    "archived": false,
+    "topics": [],
+    "license": null,
+    "url": "https://github.com/Nexo186/DotNetMp3Player"
+  },
+  {
     "name": "house-repair-assistant",
     "description": "House Repair Assistant - college IT project. Simple repair guides for common home problems.",
     "language": "JavaScript",

@@ -36,7 +36,7 @@
     "HTML": 11613
   },
   "linux_project": {
-    "Shell": 15416
+    "Shell": 15125
   },
   "macos-virtualbox": {
     "Shell": 89092
@@ -61,10 +61,10 @@
     "Batchfile": 748
   },
   "nexo": {
-    "C++": 86888,
-    "PowerShell": 1435,
-    "Shell": 676,
-    "CMake": 512
+    "C++": 140671,
+    "PowerShell": 3132,
+    "Shell": 1870,
+    "CMake": 538
   },
   "nexus-tools": {
     "JavaScript": 387302,
@@ -74,10 +74,10 @@
     "Shell": 751
   },
   "not-folk": {
-    "JavaScript": 117396,
+    "JavaScript": 132945,
     "CSS": 21131,
     "Go": 17140,
-    "HTML": 12997
+    "HTML": 12993
   },
   "override-codex": {
     "JavaScript": 32208,

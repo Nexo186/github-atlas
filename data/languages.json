@@ -10,6 +10,14 @@
     "HTML": 12510,
     "Batchfile": 2809
   },
+  "chess-engine": {
+    "TypeScript": 78471,
+    "NSIS": 15022,
+    "CSS": 14142,
+    "JavaScript": 7421,
+    "Go": 1728,
+    "HTML": 386
+  },
   "devpilot-bootcamp": {
     "HTML": 23794,
     "Python": 12802,

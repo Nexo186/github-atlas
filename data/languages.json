@@ -5,10 +5,10 @@
     "Batchfile": 1383
   },
   "chatter": {
-    "JavaScript": 125331,
-    "CSS": 20713,
-    "HTML": 12510,
-    "Batchfile": 2809
+    "JavaScript": 114876,
+    "CSS": 21796,
+    "HTML": 13194,
+    "Batchfile": 566
   },
   "chess-engine": {
     "TypeScript": 78471,
@@ -102,7 +102,7 @@
     "HTML": 326900
   },
   "rust-text-editor": {
-    "Rust": 24331,
+    "Rust": 68515,
     "PowerShell": 1391
   },
   "tk-calculator": {

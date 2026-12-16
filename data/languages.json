@@ -93,10 +93,17 @@
     "HTML": 12993
   },
   "override-codex": {
-    "JavaScript": 32243,
+    "JavaScript": 35083,
     "Python": 13186,
     "CSS": 7118,
-    "HTML": 2033
+    "HTML": 1990
+  },
+  "practice-tests-app": {
+    "HTML": 326900
+  },
+  "rust-text-editor": {
+    "Rust": 24331,
+    "PowerShell": 1391
   },
   "tk-calculator": {
     "Python": 4318

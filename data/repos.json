@@ -54,6 +54,21 @@
     "url": "https://github.com/Nexo186/chess-engine"
   },
   {
+    "name": "chess-expo",
+    "description": "Chess game for mobile - Expo, React Native and a TypeScript engine",
+    "language": "TypeScript",
+    "stars": 0,
+    "forks": 0,
+    "size": 634,
+    "pushedAt": "2026-12-17T17:41:13Z",
+    "createdAt": "2026-12-17T17:40:37Z",
+    "fork": false,
+    "archived": false,
+    "topics": [],
+    "license": "MIT",
+    "url": "https://github.com/Nexo186/chess-expo"
+  },
+  {
     "name": "devpilot-bootcamp",
     "description": "DevPilot AI — Bootcamp Quest (LLMs | RAG | Agents | MCP | Automation) — Real FREE AI via Pollinations, no API key needed",
     "language": "HTML",

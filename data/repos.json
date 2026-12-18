@@ -368,6 +368,21 @@
     "url": "https://github.com/Nexo186/Top-Secret"
   },
   {
+    "name": "VIER",
+    "description": "",
+    "language": "C++",
+    "stars": 0,
+    "forks": 0,
+    "size": 166,
+    "pushedAt": "2026-12-18T14:56:49Z",
+    "createdAt": "2026-12-18T14:56:43Z",
+    "fork": false,
+    "archived": false,
+    "topics": [],
+    "license": null,
+    "url": "https://github.com/Nexo186/VIER"
+  },
+  {
     "name": "visit-alexandria",
     "description": "",
     "language": "HTML",

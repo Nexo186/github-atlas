@@ -99,6 +99,21 @@
     "url": "https://github.com/Nexo186/DotNetMp3Player"
   },
   {
+    "name": "Final-reverb",
+    "description": "",
+    "language": "C++",
+    "stars": 0,
+    "forks": 0,
+    "size": 16,
+    "pushedAt": "2026-12-19T19:31:46Z",
+    "createdAt": "2026-12-19T18:32:11Z",
+    "fork": false,
+    "archived": false,
+    "topics": [],
+    "license": "Apache-2.0",
+    "url": "https://github.com/Nexo186/Final-reverb"
+  },
+  {
     "name": "house-repair-assistant",
     "description": "House Repair Assistant - college IT project. Simple repair guides for common home problems.",
     "language": "JavaScript",

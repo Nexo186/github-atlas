@@ -131,10 +131,11 @@
     "HTML": 6677
   },
   "VIER": {
-    "C++": 475435,
-    "CMake": 9984,
-    "Shell": 2787,
-    "Batchfile": 907
+    "C++": 609251,
+    "CMake": 20141,
+    "Python": 2717,
+    "Batchfile": 907,
+    "Shell": 564
   },
   "visit-alexandria": {
     "HTML": 2805,

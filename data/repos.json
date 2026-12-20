@@ -69,6 +69,21 @@
     "url": "https://github.com/Nexo186/chess-expo"
   },
   {
+    "name": "cpp-practical-exam",
+    "description": "اختبار C++ العملي التفاعلي — Trace the Code وFind the Error وMCQ · Eng. Ahmed Eid",
+    "language": null,
+    "stars": 0,
+    "forks": 0,
+    "size": 19,
+    "pushedAt": "2026-12-19T22:57:00Z",
+    "createdAt": "2026-12-20T17:28:58Z",
+    "fork": true,
+    "archived": false,
+    "topics": [],
+    "license": null,
+    "url": "https://github.com/Nexo186/cpp-practical-exam"
+  },
+  {
     "name": "devpilot-bootcamp",
     "description": "DevPilot AI — Bootcamp Quest (LLMs | RAG | Agents | MCP | Automation) — Real FREE AI via Pollinations, no API key needed",
     "language": "HTML",
@@ -82,6 +97,21 @@
     "topics": [],
     "license": null,
     "url": "https://github.com/Nexo186/devpilot-bootcamp"
+  },
+  {
+    "name": "digital-engineering-exam",
+    "description": "اختبار Digital Engineering التفاعلي — MCQ وصح وغلط · Eng. Ahmed Eid",
+    "language": null,
+    "stars": 0,
+    "forks": 0,
+    "size": 15,
+    "pushedAt": "2026-12-19T22:05:24Z",
+    "createdAt": "2026-12-20T17:07:05Z",
+    "fork": true,
+    "archived": false,
+    "topics": [],
+    "license": null,
+    "url": "https://github.com/Nexo186/digital-engineering-exam"
   },
   {
     "name": "DotNetMp3Player",
@@ -351,6 +381,21 @@
     "topics": [],
     "license": null,
     "url": "https://github.com/Nexo186/rust-text-editor"
+  },
+  {
+    "name": "student-services-marketplace",
+    "description": "Student Services Marketplace",
+    "language": null,
+    "stars": 0,
+    "forks": 0,
+    "size": 43,
+    "pushedAt": "2026-12-07T00:25:32Z",
+    "createdAt": "2026-12-20T17:05:40Z",
+    "fork": true,
+    "archived": false,
+    "topics": [],
+    "license": null,
+    "url": "https://github.com/Nexo186/student-services-marketplace"
   },
   {
     "name": "tk-calculator",

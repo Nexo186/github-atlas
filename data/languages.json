@@ -22,11 +22,17 @@
   "chess-expo": {
     "TypeScript": 81969
   },
+  "cpp-practical-exam": {
+    "HTML": 71900
+  },
   "devpilot-bootcamp": {
     "HTML": 23794,
     "Python": 12802,
     "Batchfile": 3382,
     "Shell": 879
+  },
+  "digital-engineering-exam": {
+    "HTML": 59114
   },
   "DotNetMp3Player": {
     "C#": 11379
@@ -112,6 +118,11 @@
   "rust-text-editor": {
     "Rust": 68515,
     "PowerShell": 1391
+  },
+  "student-services-marketplace": {
+    "HTML": 95808,
+    "JavaScript": 15273,
+    "CSS": 7371
   },
   "tk-calculator": {
     "Python": 4318

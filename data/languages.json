@@ -1,7 +1,9 @@
 {
   "agentflow": {
-    "TypeScript": 90456,
-    "CSS": 28852,
+    "TypeScript": 93261,
+    "CSS": 29134,
+    "JavaScript": 3211,
+    "Batchfile": 1166,
     "HTML": 393
   },
   "aurora-media-center": {
@@ -139,8 +141,8 @@
     "Rust": 244357
   },
   "VIER": {
-    "C++": 614494,
-    "CMake": 20141,
+    "C++": 738681,
+    "CMake": 21076,
     "Python": 2717,
     "Batchfile": 907,
     "Shell": 564

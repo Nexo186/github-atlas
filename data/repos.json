@@ -1,5 +1,20 @@
 [
   {
+    "name": "agentflow",
+    "description": "",
+    "language": "TypeScript",
+    "stars": 0,
+    "forks": 0,
+    "size": 0,
+    "pushedAt": "2026-12-21T16:52:52Z",
+    "createdAt": "2026-12-21T16:43:47Z",
+    "fork": false,
+    "archived": false,
+    "topics": [],
+    "license": null,
+    "url": "https://github.com/Nexo186/agentflow"
+  },
+  {
     "name": "aurora-media-center",
     "description": "A fully local, offline 10-foot media center built with Python and PySide6.",
     "language": "Python",
@@ -135,7 +150,7 @@
     "stars": 0,
     "forks": 0,
     "size": 16,
-    "pushedAt": "2026-12-19T19:31:46Z",
+    "pushedAt": "2026-12-21T13:09:23Z",
     "createdAt": "2026-12-19T18:32:11Z",
     "fork": false,
     "archived": false,
@@ -428,13 +443,34 @@
     "url": "https://github.com/Nexo186/Top-Secret"
   },
   {
+    "name": "VBoxMCP",
+    "description": "Rust MCP server for Oracle VirtualBox - structured, read-only VM inspection, comparison and diagnostics for AI agents (live-tested on Windows + VirtualBox 7.2)",
+    "language": "Rust",
+    "stars": 0,
+    "forks": 0,
+    "size": 117,
+    "pushedAt": "2026-12-21T13:40:46Z",
+    "createdAt": "2026-12-21T13:28:06Z",
+    "fork": false,
+    "archived": false,
+    "topics": [
+      "ai-agents",
+      "mcp-server",
+      "model-context-protocol",
+      "rust",
+      "virtualbox"
+    ],
+    "license": "MIT",
+    "url": "https://github.com/Nexo186/VBoxMCP"
+  },
+  {
     "name": "VIER",
     "description": "",
     "language": "C++",
     "stars": 0,
     "forks": 0,
-    "size": 275,
-    "pushedAt": "2026-12-20T17:46:34Z",
+    "size": 280,
+    "pushedAt": "2026-12-21T13:03:38Z",
     "createdAt": "2026-12-18T14:56:43Z",
     "fork": false,
     "archived": false,

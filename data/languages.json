@@ -27,7 +27,8 @@
     "HTML": 386
   },
   "chess-expo": {
-    "TypeScript": 81969
+    "TypeScript": 81969,
+    "JavaScript": 978
   },
   "cpp-practical-exam": {
     "HTML": 71900
@@ -114,16 +115,26 @@
     "HTML": 12993
   },
   "override-codex": {
-    "JavaScript": 35083,
+    "JavaScript": 35624,
     "Python": 13186,
-    "CSS": 7118,
-    "HTML": 1990
+    "CSS": 10922,
+    "HTML": 2310
+  },
+  "photon": {
+    "Lua": 581802,
+    "C": 393745,
+    "Shell": 45405,
+    "Meson": 10190,
+    "HTML": 2663,
+    "Python": 761,
+    "Objective-C": 529
   },
   "practice-tests-app": {
     "HTML": 326900
   },
   "radium": {
-    "JavaScript": 10811
+    "C#": 90132,
+    "JavaScript": 12393
   },
   "rust-text-editor": {
     "Rust": 68515,

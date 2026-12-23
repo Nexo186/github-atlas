@@ -144,6 +144,21 @@
     "url": "https://github.com/Nexo186/digital-engineering-exam"
   },
   {
+    "name": "DiskScope",
+    "description": "Native Windows storage analyzer: dashboard, interactive treemap, largest files, dev-storage view. WinForms + .NET 10, no auto-deletion.",
+    "language": "C#",
+    "stars": 1,
+    "forks": 0,
+    "size": 15,
+    "pushedAt": "2026-12-23T17:04:53Z",
+    "createdAt": "2026-12-23T17:04:33Z",
+    "fork": false,
+    "archived": false,
+    "topics": [],
+    "license": "MIT",
+    "url": "https://github.com/Nexo186/DiskScope"
+  },
+  {
     "name": "DotNetMp3Player",
     "description": "",
     "language": "C#",

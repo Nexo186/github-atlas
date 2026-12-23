@@ -294,6 +294,21 @@
     "url": "https://github.com/Nexo186/nexo"
   },
   {
+    "name": "Nexo186",
+    "description": "Profile Readme for my account.",
+    "language": null,
+    "stars": 0,
+    "forks": 0,
+    "size": 0,
+    "pushedAt": "2026-12-23T08:28:39Z",
+    "createdAt": "2026-12-23T08:25:20Z",
+    "fork": false,
+    "archived": false,
+    "topics": [],
+    "license": null,
+    "url": "https://github.com/Nexo186/Nexo186"
+  },
+  {
     "name": "Nexo186.github.io",
     "description": "Muhammad Nader - personal site. Machines, instruments, and surfaces. Static HTML/CSS/JS, catalog in data/work.json. Live: muhammadnader.ths.batechu.com",
     "language": "JavaScript",

@@ -1,4 +1,15 @@
 {
+  "2fa-client-app": {
+    "Java": 112358,
+    "Go": 37232,
+    "NSIS": 13679,
+    "CSS": 7641,
+    "Vue": 5675,
+    "TypeScript": 2734,
+    "Shell": 2032,
+    "Objective-C": 1074,
+    "HTML": 472
+  },
   "agentflow": {
     "TypeScript": 93261,
     "CSS": 29134,

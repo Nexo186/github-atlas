@@ -164,8 +164,8 @@
     "language": "C#",
     "stars": 1,
     "forks": 0,
-    "size": 15,
-    "pushedAt": "2026-12-23T17:04:53Z",
+    "size": 18,
+    "pushedAt": "2026-12-24T18:48:10Z",
     "createdAt": "2026-12-23T17:04:33Z",
     "fork": false,
     "archived": false,
@@ -456,6 +456,21 @@
     "topics": [],
     "license": null,
     "url": "https://github.com/Nexo186/practice-tests-app"
+  },
+  {
+    "name": "racing_engine",
+    "description": "",
+    "language": "Rust",
+    "stars": 0,
+    "forks": 0,
+    "size": 1045,
+    "pushedAt": "2026-12-24T18:33:41Z",
+    "createdAt": "2026-12-24T18:15:46Z",
+    "fork": false,
+    "archived": false,
+    "topics": [],
+    "license": "MIT",
+    "url": "https://github.com/Nexo186/racing_engine"
   },
   {
     "name": "radium",

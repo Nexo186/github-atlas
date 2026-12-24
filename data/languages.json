@@ -150,6 +150,10 @@
   "practice-tests-app": {
     "HTML": 326900
   },
+  "racing_engine": {
+    "Rust": 55187,
+    "Python": 5747
+  },
   "radium": {
     "C#": 90132,
     "JavaScript": 12393

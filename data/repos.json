@@ -279,6 +279,21 @@
     "url": "https://github.com/Nexo186/linux_project"
   },
   {
+    "name": "Linux-essentials-deck",
+    "description": "",
+    "language": "HTML",
+    "stars": 0,
+    "forks": 0,
+    "size": 3593,
+    "pushedAt": "2026-12-25T19:00:29Z",
+    "createdAt": "2026-12-25T18:53:27Z",
+    "fork": false,
+    "archived": false,
+    "topics": [],
+    "license": null,
+    "url": "https://github.com/Nexo186/Linux-essentials-deck"
+  },
+  {
     "name": "macos-virtualbox",
     "description": "Push-button installer of macOS Catalina, Mojave, and High Sierra guests in Virtualbox on x86 CPUs for Windows, Linux, and macOS",
     "language": "Shell",
@@ -322,6 +337,21 @@
     "topics": [],
     "license": "MIT",
     "url": "https://github.com/Nexo186/MNMmp3_player"
+  },
+  {
+    "name": "Muelle",
+    "description": "A lightweight, macOS-style dock for Windows 11, with glass visuals, smooth magnification, and Genie effect.",
+    "language": null,
+    "stars": 0,
+    "forks": 0,
+    "size": 47598,
+    "pushedAt": "2026-12-25T17:35:09Z",
+    "createdAt": "2026-12-25T19:24:23Z",
+    "fork": true,
+    "archived": false,
+    "topics": [],
+    "license": "MIT",
+    "url": "https://github.com/Nexo186/Muelle"
   },
   {
     "name": "ndrOS",

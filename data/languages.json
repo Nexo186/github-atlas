@@ -90,6 +90,12 @@
   "linux_project": {
     "Shell": 15125
   },
+  "Linux-essentials-deck": {
+    "HTML": 2361778,
+    "JavaScript": 421019,
+    "CSS": 82703,
+    "Shell": 9512
+  },
   "macos-virtualbox": {
     "Shell": 89092
   },
@@ -103,6 +109,18 @@
     "CSS": 13666,
     "Python": 11197,
     "HTML": 5609
+  },
+  "Muelle": {
+    "Rust": 5827167,
+    "TypeScript": 444066,
+    "Astro": 217203,
+    "JavaScript": 161068,
+    "CSS": 146865,
+    "PowerShell": 86896,
+    "NSIS": 49052,
+    "Python": 12448,
+    "HTML": 3569,
+    "C#": 2466
   },
   "ndrOS": {
     "C": 132016,

@@ -150,7 +150,7 @@
     "Shell": 751
   },
   "not-folk": {
-    "JavaScript": 132945,
+    "JavaScript": 132809,
     "CSS": 21131,
     "Go": 17140,
     "HTML": 12993
@@ -174,8 +174,8 @@
     "HTML": 326900
   },
   "racing_engine": {
-    "Rust": 55187,
-    "Python": 5747
+    "Rust": 110094,
+    "Python": 37431
   },
   "radium": {
     "C#": 90132,

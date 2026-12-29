@@ -339,6 +339,21 @@
     "url": "https://github.com/Nexo186/MNMmp3_player"
   },
   {
+    "name": "mohamed-portfolio",
+    "description": "Portfolio Website",
+    "language": "HTML",
+    "stars": 0,
+    "forks": 0,
+    "size": 147,
+    "pushedAt": "2026-12-29T13:56:27Z",
+    "createdAt": "2026-12-29T13:02:35Z",
+    "fork": true,
+    "archived": false,
+    "topics": [],
+    "license": null,
+    "url": "https://github.com/Nexo186/mohamed-portfolio"
+  },
+  {
     "name": "Muelle",
     "description": "A lightweight, macOS-style dock for Windows 11, with glass visuals, smooth magnification, and Genie effect.",
     "language": null,

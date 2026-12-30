@@ -144,6 +144,21 @@
     "url": "https://github.com/Nexo186/Cpu_scheduling"
   },
   {
+    "name": "DB-Bench",
+    "description": "",
+    "language": "Python",
+    "stars": 0,
+    "forks": 0,
+    "size": 150,
+    "pushedAt": "2026-12-30T18:30:15Z",
+    "createdAt": "2026-12-30T18:30:10Z",
+    "fork": false,
+    "archived": false,
+    "topics": [],
+    "license": null,
+    "url": "https://github.com/Nexo186/DB-Bench"
+  },
+  {
     "name": "devpilot-bootcamp",
     "description": "DevPilot AI — Bootcamp Quest (LLMs | RAG | Agents | MCP | Automation) — Real FREE AI via Pollinations, no API key needed",
     "language": "HTML",
@@ -217,6 +232,21 @@
     "topics": [],
     "license": "Apache-2.0",
     "url": "https://github.com/Nexo186/Final-reverb"
+  },
+  {
+    "name": "gitgraph-desktop",
+    "description": "Git-first desktop client: readable commit graph, great diffs/staging, no accounts, no cloud. Tauri + Rust.",
+    "language": "JavaScript",
+    "stars": 0,
+    "forks": 0,
+    "size": 53,
+    "pushedAt": "2026-12-30T17:35:04Z",
+    "createdAt": "2026-12-30T17:17:17Z",
+    "fork": false,
+    "archived": false,
+    "topics": [],
+    "license": "NOASSERTION",
+    "url": "https://github.com/Nexo186/gitgraph-desktop"
   },
   {
     "name": "house-repair-assistant",
@@ -634,8 +664,8 @@
     "language": "C++",
     "stars": 0,
     "forks": 0,
-    "size": 365,
-    "pushedAt": "2026-12-21T19:05:22Z",
+    "size": 416,
+    "pushedAt": "2026-12-30T18:18:25Z",
     "createdAt": "2026-12-18T14:56:43Z",
     "fork": false,
     "archived": false,

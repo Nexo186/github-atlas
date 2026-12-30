@@ -52,6 +52,9 @@
   "Cpu_scheduling": {
     "Python": 35304
   },
+  "DB-Bench": {
+    "Python": 349715
+  },
   "devpilot-bootcamp": {
     "HTML": 23794,
     "Python": 12802,
@@ -70,6 +73,12 @@
   "Final-reverb": {
     "C++": 16263,
     "CMake": 357
+  },
+  "gitgraph-desktop": {
+    "JavaScript": 11535,
+    "Rust": 7270,
+    "CSS": 4178,
+    "HTML": 1991
   },
   "house-repair-assistant": {
     "JavaScript": 41746,

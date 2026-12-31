@@ -56,8 +56,8 @@
     "Python": 349715
   },
   "db-revision-test": {
-    "JavaScript": 87197,
-    "CSS": 13895,
+    "JavaScript": 89119,
+    "CSS": 14049,
     "HTML": 11004
   },
   "devpilot-bootcamp": {
@@ -174,7 +174,7 @@
     "HTML": 12993
   },
   "override-codex": {
-    "JavaScript": 35624,
+    "JavaScript": 38052,
     "Python": 13186,
     "CSS": 10922,
     "HTML": 2310
@@ -192,8 +192,8 @@
     "HTML": 326900
   },
   "racing_engine": {
-    "Rust": 110094,
-    "Python": 37431
+    "Rust": 125311,
+    "Python": 90215
   },
   "radium": {
     "C#": 90132,

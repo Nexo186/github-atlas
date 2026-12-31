@@ -159,6 +159,21 @@
     "url": "https://github.com/Nexo186/DB-Bench"
   },
   {
+    "name": "db-revision-test",
+    "description": "Interactive 99-question mixed-format web test and essay study guide for Introduction to Database",
+    "language": "JavaScript",
+    "stars": 0,
+    "forks": 0,
+    "size": 0,
+    "pushedAt": "2026-12-31T10:45:38Z",
+    "createdAt": "2026-12-31T10:13:52Z",
+    "fork": false,
+    "archived": false,
+    "topics": [],
+    "license": null,
+    "url": "https://github.com/Nexo186/db-revision-test"
+  },
+  {
     "name": "devpilot-bootcamp",
     "description": "DevPilot AI — Bootcamp Quest (LLMs | RAG | Agents | MCP | Automation) — Real FREE AI via Pollinations, no API key needed",
     "language": "HTML",

@@ -55,6 +55,11 @@
   "DB-Bench": {
     "Python": 349715
   },
+  "db-revision-test": {
+    "JavaScript": 87197,
+    "CSS": 13895,
+    "HTML": 11004
+  },
   "devpilot-bootcamp": {
     "HTML": 23794,
     "Python": 12802,

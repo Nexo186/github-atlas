@@ -174,10 +174,10 @@
     "HTML": 12993
   },
   "override-codex": {
-    "JavaScript": 38052,
-    "Python": 13186,
+    "JavaScript": 41844,
+    "Python": 16847,
     "CSS": 10922,
-    "HTML": 2310
+    "HTML": 2358
   },
   "photon": {
     "Lua": 581802,
@@ -192,8 +192,8 @@
     "HTML": 326900
   },
   "racing_engine": {
-    "Rust": 125311,
-    "Python": 90215
+    "Python": 157035,
+    "Rust": 125349
   },
   "radium": {
     "C#": 90132,
